@@ -637,17 +637,41 @@ img.limg { transition: opacity .5s ease; }
 :root[data-theme="light"] .now-tag { background: var(--lime); color: var(--navy); }
 @media (max-width: 560px) { .now-line { font-size: 14px; gap: 10px; } }
 
-/* hero portrait: large cutout on the right, fading into the page */
-.hero-portrait { position: absolute; z-index: 0; bottom: 0; right: calc(max(0px, (100vw - 1440px) / 2) - clamp(40px, 6vw, 110px));
-  height: min(84svh, 800px); aspect-ratio: 1100 / 1280; pointer-events: none; }
-.hero-portrait::before { content: ""; position: absolute; inset: 12% 8% 0 14%; border-radius: 50%;
+/* hero portrait: large cutout on the right, from under the navbar down to the bottom edge */
+.hero-portrait { position: absolute; z-index: 0; right: max(0px, (100vw - 1920px) / 2); bottom: 0; top: clamp(96px, 15svh, 160px);
+  aspect-ratio: 1100 / 1280; max-width: 50vw; pointer-events: none; }
+.hero-portrait::before { content: ""; position: absolute; inset: 10% 6% 0 12%; border-radius: 50%;
   background: radial-gradient(closest-side, var(--accent-soft), transparent); }
-.hero-portrait img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom;
-  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 22%), linear-gradient(to right, transparent 0, #000 26%);
-  mask-image: linear-gradient(to top, transparent 0, #000 22%), linear-gradient(to right, transparent 0, #000 26%);
+.hero-portrait img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; object-position: right bottom;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 18%), linear-gradient(to right, transparent 0, #000 24%);
+  mask-image: linear-gradient(to top, transparent 0, #000 18%), linear-gradient(to right, transparent 0, #000 24%);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
-@media (max-width: 1180px) { .hero-portrait { height: min(66svh, 600px); } }
+
+/* landing must fit one screen: sizes and gaps scale with the window height too */
+@media (min-width: 901px) {
+  .hero { min-height: max(100svh, 560px); padding-top: clamp(60px, 9svh, 84px); }
+  .hero > .wrap { min-height: 0; }
+  .meta-row { padding: clamp(6px, 1.6svh, 18px) 0; }
+  .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); padding: clamp(4px, 1.5svh, 24px) 0 clamp(16px, 4svh, 48px); }
+  .rec { margin-bottom: clamp(8px, 2svh, 22px); }
+  .hero-name { font-size: clamp(46px, min(7vw, 10.5svh), 118px); margin-bottom: clamp(10px, 2.4svh, 26px); }
+  .designation { font-size: clamp(17px, min(1.8vw, 2.7svh), 23px); margin-bottom: clamp(10px, 1.8svh, 18px); }
+  .now-line { margin-bottom: clamp(10px, 2.2svh, 22px); padding-block: clamp(5px, .9svh, 9px); }
+  .hero-intro { font-size: clamp(15px, min(1.3vw, 2.2svh), 18px); margin-bottom: 0; }
+  .hero-intro + div { margin-top: clamp(12px, 2.6svh, 26px); }
+  .hero-actions { margin-top: clamp(12px, 2.6svh, 30px); }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .hero-portrait { max-width: 40vw; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .45fr); }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .hero-intro { font-size: clamp(14px, 2.1svh, 16px); }
+  .now-line { font-size: 14px; }
+}
+/* short windows: hide the decorative meta row so the content keeps room */
+@media (min-width: 901px) and (max-height: 700px) { .meta-row .hide-sm { visibility: hidden; } }
 @media (max-width: 900px) {
-  .hero-portrait { position: relative; right: auto; order: -1; height: auto; width: min(88%, 360px); margin: 4px auto -40px; }
-  .hero-portrait img { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 30%); mask-image: linear-gradient(to top, transparent 0, #000 30%); }
+  .hero-portrait { position: relative; top: auto; right: auto; bottom: auto; max-width: none; width: min(88%, 360px); margin: 4px auto -40px; }
+  .hero-portrait img { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 30%); mask-image: linear-gradient(to top, transparent 0, #000 30%); object-position: bottom; }
 }
