@@ -39,6 +39,11 @@ export default function Home() {
       <section id="home" className="hero">
         <div className="hero-glow" />
         <HeroNetwork />
+        {profile.photo && (
+          <div className="hero-portrait fade-in" style={{ animationDelay: ".2s" }}>
+            <LoadImg src={profile.photo} alt={`Portrait of ${profile.name}`} width={1100} height={1038} fetchPriority="high" />
+          </div>
+        )}
         <div className="wrap" style={{ flex: 1, display: "flex", flexDirection: "column" }}>
           <div className="meta-row mono">
             <Clock mode="timecode" />
@@ -92,33 +97,6 @@ export default function Home() {
               </div>
             </div>
 
-            <div className={`feed fade-in skel ${profile.photo ? "has-photo" : ""}`} style={{ animationDelay: ".2s" }}>
-              {profile.photo ? (
-                <>
-                  {/* the light-mode photo is the default; the dark one loads only when dark mode shows it */}
-                  {profile.photoLight && (
-                    <LoadImg className="photo-light" src={profile.photoLight} alt={`Portrait of ${profile.name}`} width={1100} height={1366} fetchPriority="high" />
-                  )}
-                  <LoadImg className={profile.photoLight ? "photo-dark" : ""} src={profile.photo} alt={`Portrait of ${profile.name}`} width={1100} height={1366} loading={profile.photoLight ? "lazy" : undefined} fetchPriority={profile.photoLight ? undefined : "high"} />
-                </>
-              ) : (
-                <div className="placeholder">
-                  <div>
-                    <div className="initials">IBS</div>
-                    <p className="mono" style={{ marginTop: 18 }}>Photo coming soon</p>
-                  </div>
-                </div>
-              )}
-              <div className="scan" />
-              <div className="corner c1" /><div className="corner c2" />
-              <div className="corner c3" /><div className="corner c4" />
-              <div className="hud top mono"><span>CAM 01 · DHAKA</span><span>1080p</span></div>
-              {!profile.photo && <div className="bbox"><span>person 0.99 · iftekhar</span></div>}
-              <div className="hud bottom mono">
-                <span>VisionGuard</span>
-                <span className="live"><i />LIVE</span>
-              </div>
-            </div>
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  All portfolio content lives in this one file.
 //  Edit text here — no need to touch the components.
-//  Photo: add /public/me.jpg and set profile.photo to "/me.jpg".
+//  Photo: add a transparent cutout to /public and set profile.photo to its path.
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
@@ -31,10 +31,8 @@ export const profile = {
     name: "EyeServe",
     text: "an eye-controlled assistive robotic arm for people with paralysis",
   } as { slug: string; lead: string; name: string; text: string } | null,
-  // Put your photo at /public/me.jpg and change this to "/me.jpg"
-  photo: "/me-web.jpg" as string | null,
-  /** Hero photo shown in light mode (blue smoke version). */
-  photoLight: "/me-light.jpg" as string | null,
+  /** Hero portrait: a cutout (transparent background) shown large on the right, used by both themes. */
+  photo: "/me-cutout.webp" as string | null,
   // Casual photo shown in the About section
   aboutPhoto: "/me-casual.jpg" as string | null,
   // Put your resume at /public/resume.pdf and set resumeReady to true

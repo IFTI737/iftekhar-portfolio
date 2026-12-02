@@ -622,10 +622,6 @@ img.limg { transition: opacity .5s ease; }
 }
 :root[data-theme="light"] #projects .sec-index b { color: var(--lime); }
 
-/* hero photo per theme */
-.feed img.photo-light { display: none; }
-:root[data-theme="light"] .feed img.photo-light { display: block; }
-:root[data-theme="light"] .feed img.photo-dark { display: none; }
 
 /* hero "now" line: current project */
 .now-line { display: inline-flex; align-items: center; gap: 12px; max-width: 54ch; margin: 0 0 22px; padding: 9px 16px 9px 10px;
@@ -640,3 +636,18 @@ img.limg { transition: opacity .5s ease; }
 .now-tag .live-dot { width: 6px; height: 6px; margin-right: 7px; }
 :root[data-theme="light"] .now-tag { background: var(--lime); color: var(--navy); }
 @media (max-width: 560px) { .now-line { font-size: 14px; gap: 10px; } }
+
+/* hero portrait: large cutout on the right, fading into the page */
+.hero-portrait { position: absolute; z-index: 0; bottom: 0; right: calc(max(0px, (100vw - 1440px) / 2) - clamp(40px, 6vw, 110px));
+  height: min(84svh, 800px); aspect-ratio: 1100 / 1038; pointer-events: none; }
+.hero-portrait::before { content: ""; position: absolute; inset: 12% 8% 0 14%; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-soft), transparent); }
+.hero-portrait img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 22%), linear-gradient(to right, transparent 0, #000 26%);
+  mask-image: linear-gradient(to top, transparent 0, #000 22%), linear-gradient(to right, transparent 0, #000 26%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+@media (max-width: 1180px) { .hero-portrait { height: min(66svh, 600px); } }
+@media (max-width: 900px) {
+  .hero-portrait { position: relative; right: auto; order: -1; height: auto; width: min(100%, 440px); margin: 8px auto -40px; }
+  .hero-portrait img { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 30%); mask-image: linear-gradient(to top, transparent 0, #000 30%); }
+}
