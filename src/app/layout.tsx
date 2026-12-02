@@ -41,8 +41,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // the site opens in dark mode for everyone, so the browser bar matches it
-  themeColor: "#0a0a0b",
+  // the site opens in light mode for everyone, so the browser bar matches it
+  themeColor: "#eef6fc",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
