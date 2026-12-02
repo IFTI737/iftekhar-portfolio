@@ -16,13 +16,13 @@ export const profile = {
   timezone: "Asia/Dhaka",
   /** Plain-text summary, used for search results and link previews. */
   intro:
-    "Full-Stack & AI Developer in Dhaka. I build complete products — the web app, the API and the AI model behind it — including VisionGuard, Bangla Sentiment Pro and StudioSpace.",
+    "Full-Stack & AI Developer in Dhaka. I build complete products — the web app, the API and the AI model behind it — including VisionGuard, Bangla Sentiment Pro and SalonBook.",
   /** Hero paragraph: one line on what I do, then real projects as proof (each links to its page). */
   introLead: "I build complete products: the web app, the API and the AI model behind it. Recent work:",
   highlights: [
     { slug: "visionguard", name: "VisionGuard", text: "AI CCTV security, Grameenphone Future Maker 2026 semi-finalist" },
     { slug: "bangla-sentiment-pro", name: "Bangla Sentiment Pro", text: "Bangla & Banglish NLP on models I fine-tuned" },
-    { slug: "studiospace", name: "StudioSpace", text: "a full-stack booking marketplace" },
+    { slug: "salonbook", name: "SalonBook", text: "salon booking with Stripe payments" },
   ],
   // Put your photo at /public/me.jpg and change this to "/me.jpg"
   photo: "/me-web.jpg" as string | null,
@@ -56,14 +56,14 @@ export const about = {
     "I like software that fixes a real problem for a real person — someone writing in Bangla that most AI tools ignore, or a family that wants to know their building is safe.",
   journey: [
     "My programming journey started when I joined Computer Science and Engineering at AIUB in 2023. C, C++, Java and C# taught me the fundamentals, and building for the web turned into my main craft.",
-    "I went from HTML, CSS and JavaScript to React and Next.js, then to the backend with Node.js, Express and NestJS, backed by MongoDB and PostgreSQL. Along the way I fell into computer vision — collecting my own datasets, training detectors on Kaggle, and running models right in the browser. Now I'm in my final semester with a 3.79 CGPA and Dean's List Honors, with only my internship remaining.",
+    "I went from HTML, CSS and JavaScript to React and Next.js, then to the backend with Node.js, Express and NestJS, backed by MongoDB and PostgreSQL. Along the way I fell into computer vision — collecting my own datasets, training detectors on Kaggle, and running models right in the browser. Now I'm in my final semester with a 3.78 CGPA and Dean's List Honors, with only my internship remaining.",
   ],
   work: "The work I enjoy most sits where a clean interface meets a system doing something clever underneath: authentication and protected routes, APIs with sensible fallbacks, Bengali-first interfaces, and computer vision models that turn camera feeds into useful alerts. I like shipping a working version fast, then making it solid.",
   outside:
     "Away from the keyboard, I cook. It's my main hobby — I've built up a whole collection of dishes I've made myself, and I treat a new recipe the way I treat a new framework: try it, break it, fix it, then make it my own.",
   facts: [
     { k: "Based in", v: "Dhaka, Bangladesh" },
-    { k: "Studying", v: "BSc in CSE, AIUB · CGPA 3.79" },
+    { k: "Studying", v: "BSc in CSE, AIUB · CGPA 3.78" },
     { k: "Off the clock", v: "Cooking" },
     { k: "Currently", v: "Building VisionGuard" },
   ],
@@ -94,6 +94,7 @@ export const skillGroups: { title: string; blurb: string; skills: Skill[] }[] = 
       { name: "PostgreSQL", level: 3 },
       { name: "FastAPI", level: 3 },
       { name: "Auth (JWT, OAuth) & REST APIs", level: 4 },
+      { name: "Stripe payments", level: 3 },
     ],
   },
   {
@@ -136,7 +137,7 @@ export const education = [
     school: "American International University-Bangladesh (AIUB)",
     period: "2023 – 2027 (expected)",
     detail:
-      "CGPA 3.79/4.00 with Dean's List Honors. Coursework completes in 2026; the mandatory internship follows.",
+      "CGPA 3.78/4.00 with Dean's List Honors. Coursework completes in December 2026; the mandatory internship follows.",
   },
   {
     degree: "Higher Secondary Certificate (Science)",
@@ -367,6 +368,55 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "eyeserve",
+    name: "EyeServe",
+    tagline: "An eye-controlled robotic arm for people with severe paralysis",
+    category: "Assistive robotics · HCI",
+    image: "/projects/eyeserve.jpg",
+    imageSize: [1600, 945],
+    imagePosition: "12% 50%",
+    year: "2026",
+    role: "Team lead — eye-tracking interface, selection logic and integration",
+    liveLabel: "Project website",
+    myRole: [
+      "Lead the four-person team (HCI course project, AIUB, supervised by Dr. Abdus Salam).",
+      "Building the eye-tracking interface: gaze and blink selection from an ordinary laptop webcam.",
+      "Designing the selection logic and integrating the interface with the arm's controller.",
+    ],
+    stack: ["Python", "MediaPipe Face Mesh", "YOLO", "ESP32", "ESP32-S3 Camera", "PCA9685 servo driver", "VL53L0X", "MPU-6050", "INA219"],
+    description:
+      "People with high spinal cord injury, ALS or a severe stroke often can't move their arms, but they can still move their eyes. EyeServe is a low-cost 6-DOF robotic arm they control with their eyes alone: look at what you need on screen, blink to confirm, and the arm brings water, medicine or a spoon. It is designed to cost under ৳20,000 (about USD 170), using an ordinary webcam and parts sold in Dhaka, with every prompt spoken in Bangla.",
+    features: [
+      "Look and blink to choose: the user picks the object, and the arm works out how to reach it",
+      "Adaptive gaze selector that only commits at about 95% confidence, so a quick glance never triggers the arm",
+      "Fatigue-aware modes: three tiles, then two, then blink scanning as the eyes tire",
+      "Gripper camera with YOLO guides the last few centimetres of the grasp",
+      "Bangla-first voice prompts and a one-tap “I need help” caregiver call",
+    ],
+    live: "https://eyeserve.vercel.app",
+    repo: null,
+    challenges: [
+      {
+        title: "A webcam is not an eye tracker",
+        text: "An ordinary webcam can't tell exactly where someone looks. EyeServe only asks for left, centre or right, builds evidence over many frames, and quietly re-tunes itself after each confirmed choice so head slumps and lighting changes don't need recalibration.",
+      },
+      {
+        title: "Safety next to a person's face",
+        text: "A wrong pick is a wrong physical action. Looking alone never moves the arm, it never comes closer than 10 cm to the face, a blink or head movement makes it retreat, a hardware stop cuts all motor power, and a watchdog freezes the arm if the laptop goes silent.",
+      },
+      {
+        title: "Not tiring the user",
+        text: "Cheap eye-controlled arms make people steer every joint. EyeServe lets them choose the object instead, and steps down to easier modes as their selection rate drops.",
+      },
+    ],
+    future: [
+      "Stage 1 (in progress): arm assembly, servo control, gripper camera and power system",
+      "Stage 2: high-torque joints, motion and current sensing, user-facing distance sensor",
+      "Stage 3: lab trials with consenting healthy volunteers",
+      "Release the design, code and parts list openly",
+    ],
+  },
+  {
     slug: "bangla-sentiment-pro",
     name: "Bangla Sentiment Pro",
     tagline: "Sentiment and emotion analysis for Bangla and Banglish, on models I fine-tuned myself",
@@ -425,61 +475,51 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "studiospace",
-    name: "StudioSpace",
-    tagline: "Book creative studios by the hour — photo, film, podcast and music",
+    slug: "salonbook",
+    name: "SalonBook",
+    tagline: "Book a salon service, pick a free time slot and pay online",
     category: "Full-stack web",
-    image: "/projects/studiospace.jpg",
-    imageSize: [1550, 648],
-    imagePosition: "1% 50%",
+    image: "/projects/salonbook.jpg",
+    imageSize: [1600, 855],
+    imagePosition: "8% 50%",
     year: "2026",
     role: "Solo developer — client and server",
-    stack: [
-      "Next.js 16",
-      "TypeScript",
-      "Tailwind CSS 4",
-      "shadcn/ui",
-      "Better Auth",
-      "JWT (jose)",
-      "Express 5",
-      "MongoDB",
-      "Vercel",
-    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Better Auth", "Express 5", "MongoDB", "Stripe Checkout", "Vercel"],
     description:
-      "StudioSpace is a peer-to-peer marketplace where photographers, filmmakers, podcasters and musicians discover and book creative studios by the hour, and hosts list and manage their spaces. Visitors explore and filter studios, book from a modal with live price calculation, and hosts confirm, decline or complete each booking.",
+      "SalonBook is a salon appointment booking platform. Customers browse salon services, book a date and a free time slot, and pay online with Stripe. Admins run the business from their own dashboard: they manage services, confirm or cancel appointments, block or unblock users and view transactions. The Next.js client and the Express + MongoDB API are separate apps, both deployed on Vercel.",
     features: [
-      "Explore by category, search by name or location, sort by price, rating or newest",
-      "Hourly booking with live price calculation and double-booking prevention",
-      "Full host CRUD with image upload, gallery and amenity tags",
-      "Reviews and ratings, a saved-studios wishlist and PDF invoices for confirmed bookings",
-      "Better Auth (email/password + Google) with JWT-protected API routes",
+      "Browse services with search, category filter and price sort, then book a date and a free time slot",
+      "No double booking: taken slots are disabled, and the server refuses duplicates with a unique MongoDB index",
+      "Stripe Checkout: an appointment is marked paid only after the server verifies Stripe's webhook",
+      "Email or Google sign-in with Better Auth, with separate customer and admin dashboards",
+      "Admin tools: add, edit and delete services with image upload, confirm or cancel appointments, block users, view transactions",
     ],
-    live: "https://studiospace-client-nu.vercel.app",
-    repo: "https://github.com/IFTI737/studiospace-client",
-    extraLinks: [{ label: "Server repo", href: "https://github.com/IFTI737/studiospace-server" }],
+    live: "https://salonbook-client-psi.vercel.app",
+    repo: "https://github.com/IFTI737/salonbook-client",
+    extraLinks: [{ label: "Server repo", href: "https://github.com/IFTI737/salonbook-server" }],
     challenges: [
       {
+        title: "Never trusting the browser with payments",
+        text: "A payment success page can be faked, so the appointment is marked paid only when the server receives and verifies Stripe's signed webhook. The success page waits for that confirmation.",
+      },
+      {
         title: "Stopping double bookings",
-        text: "Before saving a booking, the server runs a MongoDB time-overlap query against existing bookings and returns a clear error on a clash, so two people can't book the same studio hour.",
+        text: "Two customers can try the same slot at once. Taken slots are disabled in the form, the server checks before saving, and a unique MongoDB index makes a duplicate impossible even in a race.",
       },
       {
-        title: "Auth across two apps",
-        text: "Better Auth issues tokens on the Next.js client; the separate Express server verifies them with jose against the client's JWKS and answers 401 when a token is missing or invalid.",
+        title: "Roles the user can't fake",
+        text: "Better Auth issues JWTs on the client; the Express server verifies them with jose and reads the role and blocked status from the database on every protected route, never from the browser.",
       },
       {
-        title: "Private routes that survive a reload",
-        text: "Dashboard, listings and bookings pages had to wait for the session before deciding, so a logged-in user isn't kicked to the login page on refresh.",
-      },
-      {
-        title: "Keeping ratings correct",
-        text: "Each new review recalculates the studio's average with a MongoDB aggregation pipeline update, so the rating never drifts from the real reviews.",
+        title: "Keeping admins out of public sign-up",
+        text: "Admin accounts can't be created from the Sign Up page; an admin is promoted with a server script, and blocking a user signs them out everywhere.",
       },
     ],
     future: [
-      "Online payments for confirmed bookings",
-      "A calendar view of each studio's availability",
-      "Email notifications when a booking is confirmed or declined",
-      "Host analytics: earnings and busiest hours",
+      "Stylist profiles, so customers can choose who serves them",
+      "Email and SMS reminders before an appointment",
+      "Reviews and ratings from customers after a completed visit",
+      "Multi-branch support for salons with more than one location",
     ],
   },
 ];
