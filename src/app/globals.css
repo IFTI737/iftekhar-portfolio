@@ -621,3 +621,8 @@ img.limg { transition: opacity .5s ease; }
   --accent: #7cc0ec; color: var(--text);
 }
 :root[data-theme="light"] #projects .sec-index b { color: var(--lime); }
+
+/* hero photo per theme */
+.feed img.photo-light { display: none; }
+:root[data-theme="light"] .feed img.photo-light { display: block; }
+:root[data-theme="light"] .feed img.photo-dark { display: none; }

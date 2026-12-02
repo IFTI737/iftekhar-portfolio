@@ -26,6 +26,8 @@ export const profile = {
   ],
   // Put your photo at /public/me.jpg and change this to "/me.jpg"
   photo: "/me-web.jpg" as string | null,
+  /** Hero photo shown in light mode (blue smoke version). */
+  photoLight: "/me-light.jpg" as string | null,
   // Casual photo shown in the About section
   aboutPhoto: "/me-casual.jpg" as string | null,
   // Put your resume at /public/resume.pdf and set resumeReady to true

@@ -85,7 +85,13 @@ export default function Home() {
 
             <div className={`feed fade-in skel ${profile.photo ? "has-photo" : ""}`} style={{ animationDelay: ".2s" }}>
               {profile.photo ? (
-                <LoadImg src={profile.photo} alt={`Portrait of ${profile.name}`} width={1100} height={1366} fetchPriority="high" />
+                <>
+                  {/* the light-mode photo is the default; the dark one loads only when dark mode shows it */}
+                  {profile.photoLight && (
+                    <LoadImg className="photo-light" src={profile.photoLight} alt={`Portrait of ${profile.name}`} width={1100} height={1366} fetchPriority="high" />
+                  )}
+                  <LoadImg className={profile.photoLight ? "photo-dark" : ""} src={profile.photo} alt={`Portrait of ${profile.name}`} width={1100} height={1366} loading={profile.photoLight ? "lazy" : undefined} fetchPriority={profile.photoLight ? undefined : "high"} />
+                </>
               ) : (
                 <div className="placeholder">
                   <div>
