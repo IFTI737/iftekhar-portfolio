@@ -61,6 +61,15 @@ export default function Home() {
               <p className="designation fade-in" style={{ animationDelay: ".3s" }}>
                 {profile.designation} <em>{profile.specialty}</em>
               </p>
+              {profile.current && (
+                <Link href={`/projects/${profile.current.slug}`} className="now-line fade-in" style={{ animationDelay: ".35s" }}>
+                  <span className="now-tag mono"><i className="live-dot" />Now</span>
+                  <span>
+                    {profile.current.lead} <strong>{profile.current.name}</strong>, {profile.current.text}.
+                  </span>
+                  <Icon name="arrow" size={16} />
+                </Link>
+              )}
               <p className="hero-intro fade-in" style={{ animationDelay: ".4s" }}>
                 {profile.introLead}{" "}
                 {profile.highlights.map((h, i) => (

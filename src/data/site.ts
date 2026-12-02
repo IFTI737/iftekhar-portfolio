@@ -24,6 +24,13 @@ export const profile = {
     { slug: "bangla-sentiment-pro", name: "Bangla Sentiment Pro", text: "Bangla & Banglish NLP on models I fine-tuned" },
     { slug: "salonbook", name: "SalonBook", text: "salon booking with Stripe payments" },
   ],
+  /** "Now" line in the hero: the project currently in progress (links to its page). */
+  current: {
+    slug: "eyeserve",
+    lead: "Currently leading the development of",
+    name: "EyeServe",
+    text: "an eye-controlled assistive robotic arm for people with paralysis",
+  } as { slug: string; lead: string; name: string; text: string } | null,
   // Put your photo at /public/me.jpg and change this to "/me.jpg"
   photo: "/me-web.jpg" as string | null,
   /** Hero photo shown in light mode (blue smoke version). */
@@ -67,7 +74,7 @@ export const about = {
     { k: "Based in", v: "Dhaka, Bangladesh" },
     { k: "Studying", v: "BSc in CSE, AIUB · CGPA 3.78" },
     { k: "Off the clock", v: "Cooking" },
-    { k: "Currently", v: "Building VisionGuard" },
+    { k: "Currently", v: "Leading EyeServe" },
   ],
 };
 
