@@ -41,7 +41,7 @@ export default function Home() {
         <HeroNetwork />
         {profile.photo && (
           <div className="hero-portrait fade-in" style={{ animationDelay: ".2s" }}>
-            <LoadImg src={profile.photo} alt={`Portrait of ${profile.name}`} width={1100} height={1038} fetchPriority="high" />
+            <LoadImg src={profile.photo} alt={`Portrait of ${profile.name}`} width={1100} height={1280} fetchPriority="high" />
           </div>
         )}
         <div className="wrap" style={{ flex: 1, display: "flex", flexDirection: "column" }}>
